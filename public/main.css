@@ -1,0 +1,254 @@
+body {
+  margin: 0; background: #202040;
+  font-family: 'Montserrat', sans-serif;
+  color: #fff;
+}
+
+h2, h3 { font-family: 'Montserrat', sans-serif; color: #c7b26c; }
+button {
+  border: none; background: #c7b26c;
+  color: #13295c; font-size: 17px; font-family: inherit;
+  padding: 10px 20px; border-radius: 8px; margin: 7px;
+  cursor: pointer; font-weight: bold;
+}
+button:disabled { background: #aaa; }
+input, select {
+  padding: 6px; color: #13295c; border-radius: 6px;
+  border: 1px solid #c7b26c; font-size: 16px; margin: 5px;
+}
+ul { list-style: none; padding: 0; }
+li { padding: 5px; }
+.manager-setup, .settings { max-width: 400px; margin: auto; background: #2e2e48; border-radius: 14px; padding: 32px; }
+.auction-layout {
+  min-height: 100vh;
+}
+
+/* Add to App.css or index.css */
+.bg-flash {
+  position: fixed;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.bg-flash.sold {
+  background: rgba(240, 213, 80, 0.1);
+  opacity: 20%;
+  animation: bgFlashOut 3s forwards;
+}
+.bg-flash.unsold {
+  background: rgba(244, 53, 53, 0.1);
+  opacity: 20%;
+  animation: bgFlashOut 2s forwards;
+}
+@keyframes bgFlashOut {
+  0%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.auction-container {
+  display: flex;
+  gap: 100px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.center-panel {
+  flex: 0 0 400px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  padding-top: 20px;
+}
+
+.player-nav-panel {
+  flex: 0 0 280px;
+  background: linear-gradient(to top, #0b1830 76%, #192854 100%);
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+
+.manager-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+  padding: 21px 13px 11px 13px;
+  background: linear-gradient(to top, #0b1830 76%, #192854 100%);
+  border-radius: 18px;
+  box-shadow: 0 5px 32px #2223;
+  margin: 0 auto 22px auto;
+  width: 500px;
+  max-height: 700px;
+  align-items: stretch;
+  overflow-y: scroll;
+}
+.manager-card {
+  background: #282554;
+  padding: 10px;
+  border-radius: 14px;
+  box-shadow: 0 2px 16px #2522;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  /* Equal height, fixes expansion */
+  height: 280px;
+  overflow: hidden;
+}
+.squad-list {
+  max-height: 130px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 11px;
+  padding-right: 3px;
+}
+.squad-item {
+  display: flex; align-items: center; gap: 7px;
+  margin: 2px 0;
+  background: #f7efd67a;
+  border-radius: 6px; 
+  padding: 1px 2px;
+  min-width: 0;
+  /* Ellipsis for long player text */
+  flex-shrink: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* Fancy scrollbar for squad-list and any panel! */
+.squad-list::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+
+.squad-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg,#ffd146 40%, #fff3b5 100%);
+  border-radius: 6px;
+  box-shadow: 0 1px 4px #d9ae3080;
+  min-height: 30px;
+}
+
+.squad-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.player-nav-panel::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+.player-nav-panel::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg,#ffd146 40%, #fff3b5 100%);
+  border-radius: 6px;
+  box-shadow: 0 1px 4px #d9ae3080;
+  min-height: 30px;
+}
+.player-nav-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.manager-panel::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+
+.manager-panel::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg,#ffd146 40%, #fff3b5 100%);
+  border-radius: 6px;
+  box-shadow: 0 1px 4px #d9ae3080;
+  min-height: 30px;
+}
+
+.manager-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Firefox support */
+.squad-list, .player-nav-panel, .manager-panel {
+  scrollbar-width: thin;
+  scrollbar-color: #ffd146 transparent;
+}
+
+.manager-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+.manager-avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ecd96e;
+  box-shadow: 0 1px 9px #ffffd8a0;
+}
+.manager-name {
+  font-weight: bold; font-size: 17px; color: #ffffff;
+}
+.manager-purse {
+  font-size: 12px; color: #3bc479;
+}
+
+.player-mini-img {
+  width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+  border: 1px solid #ecd96e;
+  box-shadow: 0 1px 5px #ffe6a440;
+}
+@media (max-width: 700px) {
+  .manager-panel {
+    flex-wrap: wrap;
+    max-width: 100vw !important;
+  }
+  .manager-card {
+    min-width: 98vw;
+    max-width: 97vw;
+    margin-bottom: 18px;
+  }
+}
+
+.stamp {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.7) rotate(-18deg);
+  font-size: 54px;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-weight: bold;
+  letter-spacing: 3px;
+  padding: 12px 40px;
+  border: 4px dashed #be2d16;
+  color: #be2d16;
+  background: rgba(255,240,237,0.92);
+  box-shadow: 0 4px 32px #be2d1655;
+  
+  pointer-events: none;
+  z-index: 9;
+}
+.sold-stamp {
+  animation: stampAppear 0.72s cubic-bezier(.23,2,.42,.91);
+}
+
+.unsold-stamp {
+  border-color: #9c1818;
+  color: #9c1818;
+  background: rgba(255,220,220,0.92);
+  animation: stampAppear 0.58s cubic-bezier(.38,2.1,.41,1.1);
+}
+@keyframes stampAppear {
+  0%   { transform: translateX(-50%) scale(2.2) rotate(-18deg); opacity: 0; }
+  40%  { opacity: 1; }
+  55%  { transform: translateX(-50%) scale(0.95) rotate(-18deg);}
+  75%  { opacity: 1; }
+  100% { transform: translateX(-50%) scale(0.7) rotate(-18deg); opacity: 0.92; }
+}
+
+

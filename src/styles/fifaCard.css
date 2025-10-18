@@ -1,0 +1,155 @@
+.fifa-card-outer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 340px;
+}
+
+.fifa-card {
+  width: 310px;
+  height: 480px;
+  background: linear-gradient(175deg,#e1d29c 85%,#c6b77d 100%);
+  border-radius: 18px;
+  box-shadow: 0 6px 32px #856e2a55;
+  position: relative;
+  padding: 24px 18px 10px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fifa-card-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  font-family: 'Arial Black', sans-serif;
+}
+
+.fifa-card-rating {
+  font-size: 48px;
+  font-weight: bold;
+  color: #272516;
+  letter-spacing: -2px;
+}
+
+.fifa-card-pos {
+  font-size: 27px;
+  font-weight: 700;
+  margin-left: 8px;
+  color: #706435;
+}
+
+.fifa-card-face {
+  width: 172px;
+  height: 178px;
+  margin: 12px auto 8px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 86px 86px 80px 80px / 90px 90px 80px 80px;
+  background: #e8debf;
+  box-shadow: 0 8px 24px #b8a66742;
+  overflow: hidden;
+}
+
+.fifa-player-pic {
+  width: 156px;
+  height: 165px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.fifa-card-name {
+  font-family: 'Arial Black', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #4f4530;
+  text-align: center;
+  margin: 6px 0 0px 0;
+  letter-spacing:0.5px;
+}
+
+.fifa-card-attr-row {
+  display: flex;
+  justify-content: space-between;
+  width: 98%;
+  margin: 18px 0 7px 0;
+  font-size: 16px;
+  color: #2e271c;
+  font-family: 'Arial Black', sans-serif;
+}
+
+.fifa-card-attr-row > div {
+  text-align: center;
+  min-width: 44px;
+}
+
+.fifa-card-attr-row b {
+  font-size: 20px;
+  font-weight: 900;
+  color: #38311b;
+}
+
+.fifa-card-brand-row {
+  margin-top: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.fifa-card-flag, .fifa-card-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  object-fit: contain;
+  box-shadow: 0 1px 6px #987e3622;
+}
+
+.fifa-card-price {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 13px 0 0 0;
+  color: #72622b;
+  font-family: 'Arial Black', sans-serif;
+}
+
+.fifa-stamp {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.7) rotate(-18deg);
+  font-size: 54px;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-weight: bold;
+  letter-spacing: 3px;
+  padding: 12px 40px;
+  border: 4px dashed #be2d16;
+  color: #be2d16;
+  background: rgba(255,240,237,0.92);
+  box-shadow: 0 4px 32px #be2d1655;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.fifa-stamp-sold {
+  border-color: #be2d16;
+  color: #be2d16;
+}
+
+.fifa-stamp-unsold {
+  border-color: #9c1818;
+  color: #9c1818;
+  background: rgba(255,220,220,0.92);
+}
+.fifa-card-controls {
+  width: 100%;
+  margin: 14px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}

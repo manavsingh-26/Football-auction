@@ -1,0 +1,202 @@
+.fc-card {
+  width: 350px;
+  height: 480px;
+  border-radius: 25px;
+  box-shadow: 0 8px 24px #2225;
+  position: relative;          /* <-- This is crucial for absolute children */
+  perspective: 1400px;
+  transition: box-shadow 0.4s;
+  cursor: pointer;
+  margin: 24px auto;
+  background: none;
+  overflow: visible;
+}
+
+/* Card flip logic */
+.fc-card-front, .fc-card-back {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border-radius: 25px;
+  backface-visibility: hidden;
+  transition: transform 0.7s cubic-bezier(.76,-0.24,.28,1.37);
+  font-family: 'Montserrat', sans-serif;
+  overflow-y: auto;
+}
+
+.fc-card-front {
+  transform: rotateY(0deg);
+  padding: 20px;
+  background: linear-gradient(120deg, #13295c 75%, #d4b061 100%);
+  color: #fff;
+  z-index: 2;
+  position: absolute;
+}
+
+.fc-card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(120deg, #6c5e2e 75%, #142230 98%);
+  color: #ffe18d;
+  z-index: 2;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 18px 20px;
+  gap: 14px;
+  max-height: 100%;
+}
+
+.fc-card.flipped .fc-card-front { transform: rotateY(180deg); }
+.fc-card.flipped .fc-card-back { transform: rotateY(0deg); }
+
+/* Top-right base price display */
+.base-price-top {
+  position: absolute;
+  top: 26px;
+  right: 28px;
+  background: #ffd146ee;
+  color: #13295c;
+  font-size: 17px;
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 6px 16px;
+  box-shadow: 0 2px 8px #4222;
+  z-index: 3;
+  letter-spacing: 0.5px;
+}
+.fc-card-front { position: absolute; }
+.fc-card-back { position: absolute; }
+
+.player-avatar {
+  width: 120px; height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 14px auto;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 18px #3334;
+}
+
+.player-ovr {
+  font-size: 38px; font-weight: bold;
+}
+.player-name, .player-pos, .player-team {
+  margin: 4px 0; font-size: 20px;
+}
+.player-nat {
+  margin: 8px 0; display: flex; align-items: center;
+}
+.player-nat img { width: 32px; height: 20px; margin-right: 6px; }
+
+.card-stats {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Controls below the card */
+.playercard-outer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.card-controls {
+  width: 350px;
+  margin: 22px auto 0 auto;
+  border-radius: 8px;
+  padding: 13px 8px 13px 8px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  min-height: 54px;
+  z-index: 1;
+  box-shadow: 0 4px 14px #2224;
+}
+.card-controls button,
+.card-controls select,
+.card-controls input[type="number"] {
+  min-width: 100px;
+  max-width: 135px;
+  font-size: 15px;
+}
+
+/* Back of Card Section Titles and Stat Grid */
+.card-section {
+  margin-bottom: 8px;
+}
+.section-title {
+  font-size: 15px;
+  color: #ffd146;
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+.back-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 22px;
+}
+.stat-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  background: #4a4023a0;
+  border-radius: 7px;
+  padding: 2px 8px;
+}
+.stat-name {
+  font-weight: 500;
+  color: #ffe89a;
+}
+.stat-value {
+  font-weight: bold;
+  color: #fff;
+}
+.playable-section {
+  background: #ffe18d14;
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin-bottom: 7px;
+}
+.playstyles-list, .foot-info {
+  color: #ffe7c0;
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+@keyframes cardSoldBounce {
+  0% { transform: scale(1);}
+  20% { transform: scale(1.10);}
+  60% { transform: scale(0.95);}
+  100% { transform: scale(1);}
+}
+.fc-card.sold-anim {
+  animation: cardSoldBounce 0.7s;
+  border: 2px solid #ffd146;
+  box-shadow: 0 0 30px #ffd1467a;
+}
+
+@keyframes cardUnsoldBounce {
+  0%   { transform: scale(1);}
+  20%  { transform: scale(1.10);}
+  60%  { transform: scale(0.93);}
+  100% { transform: scale(1);}
+}
+.fc-card.unsold-anim {
+  animation: cardUnsoldBounce 0.7s;
+  border: 2.5px solid #e94c4c;
+  box-shadow: 0 0 32px #e94c4c92;
+}
+
+
+/* Responsive for mobile */
+@media (max-width: 450px) {
+  .fc-card { width: 97vw; height: 410px; }
+  .card-controls { width: 99vw; flex-wrap: wrap; gap: 7px; padding: 12px 2vw; }
+  .back-stats-grid { grid-template-columns: 1fr; }
+}
